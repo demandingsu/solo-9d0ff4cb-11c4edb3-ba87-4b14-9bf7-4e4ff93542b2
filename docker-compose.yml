@@ -1,0 +1,23 @@
+services:
+  tapedb:
+    build: .
+    image: tapedb:1.0.0
+    container_name: tapedb
+    ports:
+      - "8000:8000"
+    environment:
+      # 持久卷内的数据目录
+      TAPEDB_DATA_DIR: /data
+      # 后台自动快照周期（秒）；0 表示只通过 POST /snapshots 手动快照
+      TAPEDB_SNAPSHOT_INTERVAL: "30"
+      # 单个 WAL 段大小上限（字节），超过后下次提交前滚动
+      TAPEDB_WAL_ROLL_SIZE: "8388608"
+    volumes:
+      - tapedb-data:/data
+    restart: unless-stopped
+    # 单实例：不允许水平扩容，WAL 依赖单进程独占
+    deploy:
+      replicas: 1
+
+volumes:
+  tapedb-data:

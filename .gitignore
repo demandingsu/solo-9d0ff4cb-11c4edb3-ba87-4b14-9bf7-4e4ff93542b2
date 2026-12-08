@@ -1,0 +1,6 @@
+# 本地运行/测试产物
+data/
+.pytest_cache/
+__pycache__/
+*.pyc
+.venv/
